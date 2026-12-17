@@ -15,11 +15,11 @@ interface PDSImage {
 
 The interface implemented by both image classes. All encoders accept it.
 
-| Member             | Description                                                                      |
-| ------------------ | -------------------------------------------------------------------------------- |
-| `width`, `height`  | Image size in pixels                                                             |
-| `getPixel(x, y)`   | Calibrated value at column `x`, row `y` (zero-based). Invalid samples are `NaN`. |
-| `toFloat32Array()` | All calibrated values, row-major, length `width × height`                        |
+| Member | Description |
+| - | - |
+| `width`, `height` | Image size in pixels |
+| `getPixel(x, y)` | Calibrated value at column `x`, row `y` (zero-based). Invalid samples are `NaN`. |
+| `toFloat32Array()` | All calibrated values, row-major, length `width × height` |
 
 ## PDS3Image
 
@@ -34,10 +34,10 @@ class PDS3Image implements PDSImage {
 
 Decodes the first `IMAGE` object of a PDS3 label.
 
-| Parameter | Description                                                      |
-| --------- | ---------------------------------------------------------------- |
-| `label`   | Parsed label from [`parseLBL`](/pds2img/api/parsers.md#parselbl) |
-| `buffer`  | The image data file, or the whole file for attached labels       |
+| Parameter | Description |
+| - | - |
+| `label` | Parsed label from [`parseLBL`](/pds2img/api/parsers.md#parselbl) |
+| `buffer` | The image data file, or the whole file for attached labels |
 
 `bits` is the `SAMPLE_BITS` value. `getPixel` returns `raw × SCALING_FACTOR + OFFSET`, or `NaN` when the raw sample equals `INVALID_CONSTANT` or `MISSING_CONSTANT`.
 
@@ -64,10 +64,10 @@ class PDS4Image implements PDSImage {
 
 Decodes the first `Array_2D_Image` of a PDS4 label.
 
-| Parameter | Description                                                      |
-| --------- | ---------------------------------------------------------------- |
-| `xml`     | Parsed label from [`parseXML`](/pds2img/api/parsers.md#parsexml) |
-| `buffer`  | The data file referenced by the label                            |
+| Parameter | Description |
+| - | - |
+| `xml` | Parsed label from [`parseXML`](/pds2img/api/parsers.md#parsexml) |
+| `buffer` | The data file referenced by the label |
 
 `dataType` is the `Element_Array/data_type` value. `getPixel` returns `raw × scaling_factor + value_offset`.
 

@@ -3,20 +3,20 @@
   <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pds2img</title>
-<script>{;var defaultLang = "en", langs = ["en"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, base = "/pds2img", cleanPathname = pathname.startsWith(base) ? pathname.slice(base.length) || '/' : pathname, pathSegments = cleanPathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && cleanPathname.endsWith('/') ? '/' : '';window.location['replace'](base + newPathname + trailingSlash + search);};};};}</script>
 <script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
-<link href="/pds2img/static/css/styles.aceef54a47.css" rel="stylesheet">
-<link rel="preload" href="/pds2img/static/js/async/route-d12316459afb.265b3e9fdf.js" as="script">
-<script defer src="/pds2img/static/js/styles.bd8583d59e.js"></script>
-<script defer src="/pds2img/static/js/lib-react.0dc4281d38.js"></script>
-<script defer src="/pds2img/static/js/lib-router.f0c039e4c6.js"></script>
-<script defer src="/pds2img/static/js/fk.7e01a36e28.js"></script>
-<script defer src="/pds2img/static/js/index.d44b499cc9.js"></script>
+<link href="/pds2img/static/css/styles.54c7e78d6f.css" rel="stylesheet">
+<link rel="preload" href="/pds2img/static/js/async/route-d12316459afb.950c429df5.js" as="script">
+<script defer src="/pds2img/static/js/styles.a6381e630b.js"></script>
+<script defer src="/pds2img/static/js/lib-react.788aee6573.js"></script>
+<script defer src="/pds2img/static/js/lib-router.d2165413f5.js"></script>
+<script defer src="/pds2img/static/js/p.a99089b7bd.js"></script>
+<script defer src="/pds2img/static/js/index.1f65992cfd.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Rspress v2.1.1">
+<meta name="generator" content="Rspress v2.2.0">
 <meta name="author" content="Logue">
 <link rel="alternate" type="text/markdown" href="/pds2img/index.md">
 <link rel="describedby" href="/pds2img/llms.txt">
+<link rel="sitemap" type="application/xml" href="/pds2img/sitemap.xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="pds2img">
 <meta name="description" content="pds2img converts NASA Planetary Data System (PDS3 / PDS4) image products to 16-bit PNG and TIFF in browsers and Node.js.">

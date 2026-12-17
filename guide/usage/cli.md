@@ -10,13 +10,13 @@ npx pds2img --help
 
 ## Options
 
-| Option                     | Description                                                                      |
-| -------------------------- | -------------------------------------------------------------------------------- |
-| `-i, --input <pathOrStem>` | Input base path (`C3592903_RAW`), `.IMG` path, or `.xml` path                    |
-| `-d, --dir <directory>`    | Convert all supported products in a directory                                    |
-| `-t, --type <format>`      | Output format, `png` (default) or `tiff`. `-type` is accepted for compatibility. |
-| `-o, --output <file>`      | Output file. In `--dir` mode, an output directory.                               |
-| `-v, --version`            | Print the version and build date                                                 |
+| Option | Description |
+| - | - |
+| `-i, --input <pathOrStem>` | Input base path (`C3592903_RAW`), `.IMG` path, or `.xml` path |
+| `-d, --dir <directory>` | Convert all supported products in a directory |
+| `-t, --type <format>` | Output format, `png` (default) or `tiff`. `-type` is accepted for compatibility. |
+| `-o, --output <file>` | Output file. In `--dir` mode, an output directory. |
+| `-v, --version` | Print the version and build date |
 
 Use either `-i` or `-d`, not both.
 

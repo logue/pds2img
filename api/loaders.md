@@ -16,10 +16,10 @@ function loadPDS3Image(label: BinarySource, data?: BinarySource): Promise<PDS3Im
 
 Loads a PDS3 image from in-memory data.
 
-| Parameter | Description                                                                 |
-| --------- | --------------------------------------------------------------------------- |
-| `label`   | Contents of the `.LBL` file. For an attached label, the `.IMG` file itself. |
-| `data`    | Contents of the `.IMG` file. Omit for attached labels.                      |
+| Parameter | Description |
+| - | - |
+| `label` | Contents of the `.LBL` file. For an attached label, the `.IMG` file itself. |
+| `data` | Contents of the `.IMG` file. Omit for attached labels. |
 
 ```ts
 await loadPDS3Image(lblBuffer, imgBuffer); // detached label

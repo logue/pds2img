@@ -8,10 +8,10 @@
 
 ## What it supports
 
-| Standard | Label                                       | Image data                                       | Typical missions                                   |
-| -------- | ------------------------------------------- | ------------------------------------------------ | -------------------------------------------------- |
+| Standard | Label | Image data | Typical missions |
+| - | - | - | - |
 | **PDS3** | `.LBL` (detached) or attached to the `.IMG` | `IMAGE` object, 8/16/32-bit integer or IEEE real | Voyager, Galileo, Cassini, Mars Exploration Rovers |
-| **PDS4** | `.xml`                                      | `Array_2D_Image`, integer or IEEE 754 samples    | Mars 2020 Perseverance, InSight, OSIRIS-REx        |
+| **PDS4** | `.xml` | `Array_2D_Image`, integer or IEEE 754 samples | Mars 2020 Perseverance, InSight, OSIRIS-REx |
 
 See [Supported formats](/pds2img/guide/usage/formats.md) for the complete list of keywords and data types.
 

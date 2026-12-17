@@ -12,10 +12,10 @@ url: /pds2img/guide/start/introduction.md
 
 ## What it supports
 
-| Standard | Label                                       | Image data                                       | Typical missions                                   |
-| -------- | ------------------------------------------- | ------------------------------------------------ | -------------------------------------------------- |
+| Standard | Label | Image data | Typical missions |
+| - | - | - | - |
 | **PDS3** | `.LBL` (detached) or attached to the `.IMG` | `IMAGE` object, 8/16/32-bit integer or IEEE real | Voyager, Galileo, Cassini, Mars Exploration Rovers |
-| **PDS4** | `.xml`                                      | `Array_2D_Image`, integer or IEEE 754 samples    | Mars 2020 Perseverance, InSight, OSIRIS-REx        |
+| **PDS4** | `.xml` | `Array_2D_Image`, integer or IEEE 754 samples | Mars 2020 Perseverance, InSight, OSIRIS-REx |
 
 See [Supported formats](/pds2img/guide/usage/formats.md) for the complete list of keywords and data types.
 
@@ -357,13 +357,13 @@ npx pds2img --help
 
 ## Options
 
-| Option                     | Description                                                                      |
-| -------------------------- | -------------------------------------------------------------------------------- |
-| `-i, --input <pathOrStem>` | Input base path (`C3592903_RAW`), `.IMG` path, or `.xml` path                    |
-| `-d, --dir <directory>`    | Convert all supported products in a directory                                    |
-| `-t, --type <format>`      | Output format, `png` (default) or `tiff`. `-type` is accepted for compatibility. |
-| `-o, --output <file>`      | Output file. In `--dir` mode, an output directory.                               |
-| `-v, --version`            | Print the version and build date                                                 |
+| Option | Description |
+| - | - |
+| `-i, --input <pathOrStem>` | Input base path (`C3592903_RAW`), `.IMG` path, or `.xml` path |
+| `-d, --dir <directory>` | Convert all supported products in a directory |
+| `-t, --type <format>` | Output format, `png` (default) or `tiff`. `-type` is accepted for compatibility. |
+| `-o, --output <file>` | Output file. In `--dir` mode, an output directory. |
+| `-v, --version` | Print the version and build date |
 
 Use either `-i` or `-d`, not both.
 
@@ -420,39 +420,39 @@ pds2img reads the **first `IMAGE` object** in the label, searching nested `OBJEC
 
 ### Label syntax
 
-| Syntax                     | Example                         | Parsed as                         |
-| -------------------------- | ------------------------------- | --------------------------------- |
-| Integer / real             | `LINES = 800`, `1.5E-3`         | `number`                          |
-| Based integer              | `SAMPLE_BIT_MASK = 2#11111111#` | `255`                             |
-| Quoted string (multi-line) | `DESCRIPTION = "…"`             | `string`, line breaks preserved   |
-| Symbol / identifier        | `'N/A'`, `MSB_INTEGER`          | `string`                          |
-| Quantity                   | `1.440 <SECOND>`                | `{ value: 1.44, unit: 'SECOND' }` |
-| Sequence / set             | `("FILE.IMG", 4)`, `{A, B}`     | array                             |
-| Blocks                     | `OBJECT = IMAGE … END_OBJECT`   | nested object                     |
-| Comments                   | `/* … */`                       | ignored, except inside strings    |
+| Syntax | Example | Parsed as |
+| - | - | - |
+| Integer / real | `LINES = 800`, `1.5E-3` | `number` |
+| Based integer | `SAMPLE_BIT_MASK = 2#11111111#` | `255` |
+| Quoted string (multi-line) | `DESCRIPTION = "…"` | `string`, line breaks preserved |
+| Symbol / identifier | `'N/A'`, `MSB_INTEGER` | `string` |
+| Quantity | `1.440 <SECOND>` | `{ value: 1.44, unit: 'SECOND' }` |
+| Sequence / set | `("FILE.IMG", 4)`, `{A, B}` | array |
+| Blocks | `OBJECT = IMAGE … END_OBJECT` | nested object |
+| Comments | `/* … */` | ignored, except inside strings |
 
 Values that span several lines (strings and lists) are joined. Parsing stops at `END`, so attached labels can be parsed from the whole file.
 
 ### `IMAGE` keywords
 
-| Keyword                                  | Required | Default       | Notes                                   |
-| ---------------------------------------- | -------- | ------------- | --------------------------------------- |
-| `LINES`, `LINE_SAMPLES`                  | ✓        |               | Height and width                        |
-| `SAMPLE_BITS`                            | ✓        |               | 8, 16, 32 (integers); 32, 64 (reals)    |
-| `SAMPLE_TYPE`                            |          | `MSB_INTEGER` | See below                               |
-| `LINE_PREFIX_BYTES`, `LINE_SUFFIX_BYTES` |          | `0`           | Skipped on every line                   |
-| `SCALING_FACTOR`, `OFFSET`               |          | `1`, `0`      | `value = raw × SCALING_FACTOR + OFFSET` |
-| `INVALID_CONSTANT`, `MISSING_CONSTANT`   |          |               | Matching raw samples become `NaN`       |
+| Keyword | Required | Default | Notes |
+| - | - | - | - |
+| `LINES`, `LINE_SAMPLES` | ✓ | | Height and width |
+| `SAMPLE_BITS` | ✓ | | 8, 16, 32 (integers); 32, 64 (reals) |
+| `SAMPLE_TYPE` | | `MSB_INTEGER` | See below |
+| `LINE_PREFIX_BYTES`, `LINE_SUFFIX_BYTES` | | `0` | Skipped on every line |
+| `SCALING_FACTOR`, `OFFSET` | | `1`, `0` | `value = raw × SCALING_FACTOR + OFFSET` |
+| `INVALID_CONSTANT`, `MISSING_CONSTANT` | | | Matching raw samples become `NaN` |
 
 ### `^IMAGE` pointer
 
-| Form                                  | Meaning                             |
-| ------------------------------------- | ----------------------------------- |
-| `^IMAGE = 4` / `4 <RECORDS>`          | Record 4 (1-based) × `RECORD_BYTES` |
-| `^IMAGE = 3073 <BYTES>`               | Byte 3073 (1-based)                 |
-| `^IMAGE = ("FILE.IMG", 4)`            | Record 4 of a detached file         |
-| `^IMAGE = ("FILE.IMG", 3073 <BYTES>)` | Byte 3073 of a detached file        |
-| `^IMAGE = "FILE.IMG"`                 | Start of a detached file            |
+| Form | Meaning |
+| - | - |
+| `^IMAGE = 4` / `4 <RECORDS>` | Record 4 (1-based) × `RECORD_BYTES` |
+| `^IMAGE = 3073 <BYTES>` | Byte 3073 (1-based) |
+| `^IMAGE = ("FILE.IMG", 4)` | Record 4 of a detached file |
+| `^IMAGE = ("FILE.IMG", 3073 <BYTES>)` | Byte 3073 of a detached file |
+| `^IMAGE = "FILE.IMG"` | Start of a detached file |
 
 ### `SAMPLE_TYPE`
 
@@ -470,22 +470,22 @@ VAX floating point (`VAX_REAL`), multi-band images (`BANDS > 1`; only the first 
 
 pds2img reads the **first `Array_2D_Image`** in the label.
 
-| Element                                        | Notes                                                         |
-| ---------------------------------------------- | ------------------------------------------------------------- |
-| `File_Area_Observational/File/file_name`       | Data file, used by `loadPDS4ImageByUrl` and directory loading |
-| `Array_2D_Image/offset`                        | Byte offset of the array in the data file                     |
-| `Axis_Array` (`axis_name` = `Line` / `Sample`) | Height / width                                                |
-| `Element_Array/data_type`                      | See below                                                     |
-| `Element_Array/scaling_factor`, `value_offset` | `value = raw × scaling_factor + value_offset`                 |
+| Element | Notes |
+| - | - |
+| `File_Area_Observational/File/file_name` | Data file, used by `loadPDS4ImageByUrl` and directory loading |
+| `Array_2D_Image/offset` | Byte offset of the array in the data file |
+| `Axis_Array` (`axis_name` = `Line` / `Sample`) | Height / width |
+| `Element_Array/data_type` | See below |
+| `Element_Array/scaling_factor`, `value_offset` | `value = raw × scaling_factor + value_offset` |
 
 ### `data_type`
 
-| Size    | Types                                                                                              |
-| ------- | -------------------------------------------------------------------------------------------------- |
-| 1 byte  | `UnsignedByte`, `SignedByte`                                                                       |
-| 2 bytes | `UnsignedMSB2`, `UnsignedLSB2`, `SignedMSB2`, `SignedLSB2`                                         |
+| Size | Types |
+| - | - |
+| 1 byte | `UnsignedByte`, `SignedByte` |
+| 2 bytes | `UnsignedMSB2`, `UnsignedLSB2`, `SignedMSB2`, `SignedLSB2` |
 | 4 bytes | `UnsignedMSB4`, `UnsignedLSB4`, `SignedMSB4`, `SignedLSB4`, `IEEE754MSBSingle`, `IEEE754LSBSingle` |
-| 8 bytes | `IEEE754MSBDouble`, `IEEE754LSBDouble`                                                             |
+| 8 bytes | `IEEE754MSBDouble`, `IEEE754LSBDouble` |
 
 The axis order is assumed to be _Last Index Fastest_ (samples within a line are contiguous), which is the PDS4 default. `Special_Constants` are not applied.
 
@@ -579,10 +579,10 @@ function loadPDS3Image(label: BinarySource, data?: BinarySource): Promise<PDS3Im
 
 Loads a PDS3 image from in-memory data.
 
-| Parameter | Description                                                                 |
-| --------- | --------------------------------------------------------------------------- |
-| `label`   | Contents of the `.LBL` file. For an attached label, the `.IMG` file itself. |
-| `data`    | Contents of the `.IMG` file. Omit for attached labels.                      |
+| Parameter | Description |
+| - | - |
+| `label` | Contents of the `.LBL` file. For an attached label, the `.IMG` file itself. |
+| `data` | Contents of the `.IMG` file. Omit for attached labels. |
 
 ```ts
 await loadPDS3Image(lblBuffer, imgBuffer); // detached label
@@ -693,11 +693,11 @@ interface PDSImage {
 
 The interface implemented by both image classes. All encoders accept it.
 
-| Member             | Description                                                                      |
-| ------------------ | -------------------------------------------------------------------------------- |
-| `width`, `height`  | Image size in pixels                                                             |
-| `getPixel(x, y)`   | Calibrated value at column `x`, row `y` (zero-based). Invalid samples are `NaN`. |
-| `toFloat32Array()` | All calibrated values, row-major, length `width × height`                        |
+| Member | Description |
+| - | - |
+| `width`, `height` | Image size in pixels |
+| `getPixel(x, y)` | Calibrated value at column `x`, row `y` (zero-based). Invalid samples are `NaN`. |
+| `toFloat32Array()` | All calibrated values, row-major, length `width × height` |
 
 ## PDS3Image
 
@@ -712,10 +712,10 @@ class PDS3Image implements PDSImage {
 
 Decodes the first `IMAGE` object of a PDS3 label.
 
-| Parameter | Description                                                      |
-| --------- | ---------------------------------------------------------------- |
-| `label`   | Parsed label from [`parseLBL`](/pds2img/api/parsers.md#parselbl) |
-| `buffer`  | The image data file, or the whole file for attached labels       |
+| Parameter | Description |
+| - | - |
+| `label` | Parsed label from [`parseLBL`](/pds2img/api/parsers.md#parselbl) |
+| `buffer` | The image data file, or the whole file for attached labels |
 
 `bits` is the `SAMPLE_BITS` value. `getPixel` returns `raw × SCALING_FACTOR + OFFSET`, or `NaN` when the raw sample equals `INVALID_CONSTANT` or `MISSING_CONSTANT`.
 
@@ -742,10 +742,10 @@ class PDS4Image implements PDSImage {
 
 Decodes the first `Array_2D_Image` of a PDS4 label.
 
-| Parameter | Description                                                      |
-| --------- | ---------------------------------------------------------------- |
-| `xml`     | Parsed label from [`parseXML`](/pds2img/api/parsers.md#parsexml) |
-| `buffer`  | The data file referenced by the label                            |
+| Parameter | Description |
+| - | - |
+| `xml` | Parsed label from [`parseXML`](/pds2img/api/parsers.md#parsexml) |
+| `buffer` | The data file referenced by the label |
 
 `dataType` is the `Element_Array/data_type` value. `getPixel` returns `raw × scaling_factor + value_offset`.
 
