@@ -208,7 +208,7 @@ function syncTheme(): void {
 
 /** When embedded in the documentation site, report the content height to the parent frame. */
 function reportHeightToParent(): void {
-  if (window.parent === window) return;
+  if (window.parent === globalThis.window) return;
 
   const observer = new ResizeObserver(() => {
     const height = Math.ceil(document.body.getBoundingClientRect().height);

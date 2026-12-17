@@ -24,7 +24,6 @@ export {
 } from '@/loader/directoryLoader';
 
 // Encoders
-export { encodeToPNG, encodeToTIFF };
 
 // Types
 export type { PDSImage } from '@/types/PDSImage';
@@ -55,3 +54,6 @@ export function toPNG(image: PDSImage): ArrayBuffer {
 export function toTIFF(image: PDSImage): ArrayBuffer {
   return encodeToTIFF(image.toFloat32Array(), image.width, image.height);
 }
+
+export { encodeToPNG } from '@/encoder/pngEncoder';
+export { encodeToTIFF } from '@/encoder/tiffEncoder';

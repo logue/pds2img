@@ -26,9 +26,6 @@ allowBuilds:
   '@ibm/plex-serif': false
   '@parcel/watcher': true
 
-overrides:
-  minimatch: '>=11.0.4'
-
 # If you use rust, comment out bellow:
 # cargo:
 #  enabled: true
@@ -37,3 +34,11 @@ overrides:
 skills:
   dirs:
     - .agents/skills
+
+permissions:
+  '@rspress/core':
+    skills: [rspress-best-practices, rspress-description-generator, rspress-docs-generator]
+  rstack:
+    skills: true
+  taze:
+    skills: true

@@ -18,6 +18,13 @@ Documentation: <https://logue.dev/pds2img>
 
 [NASA Planetary Data System (PDS)](https://pds.nasa.gov/) to PNG/TIFF conversion library.
 
+## Motivation
+
+This tool was originally built to generate visual assets from raw NASA Voyager 1 PDS data for the music video **[voyagerwave ~1980 Nov.12-13~ (feat. Kasane Teto)](https://youtu.be/dfwbMESwyh4)**, created to commemorate Voyager 1 reaching 1 light-day from Earth.
+
+- Read the making-of article (Japanese): [note.com](https://note.com/logue256/n/na72eed4db00c)
+- Listen on streaming platforms(Spotify etc.): [linkco.re](https://linkco.re/Q2yFtgrV)
+
 ## Usage
 
 PDS3 (Voyager, Galileo, Cassini, etc.)

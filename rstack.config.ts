@@ -5,6 +5,7 @@ import { define } from 'rstack';
 
 import { readFileSync } from 'node:fs';
 
+import { pluginFullerene } from '@c60/rspress';
 import prettierPlugin from 'eslint-config-prettier';
 
 /**
@@ -213,6 +214,7 @@ define.doc({
   route: {
     exclude: ['components/**']
   },
+  plugins: [pluginFullerene()],
   themeConfig: {
     socialLinks: [
       {

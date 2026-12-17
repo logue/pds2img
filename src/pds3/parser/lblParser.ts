@@ -199,14 +199,14 @@ export function parseLBL(buffer: ArrayBuffer | ArrayBufferView): PDSLabel {
   for (const statement of statements(text)) {
     const match = ASSIGNMENT.exec(statement);
     const key = (match ? match[1] : statement).trim();
-    const current = stack[stack.length - 1];
+    const current = stack.at(-1);
 
     if (BLOCK_END.has(key)) {
       if (stack.length > 1) stack.pop();
       continue;
     }
 
-    if (!match) continue;
+    if (!match || !current) continue;
 
     const rawValue = match[2];
 

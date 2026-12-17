@@ -96,7 +96,7 @@ describe('PDS3Image (Voyager 1 / C3592903_RAW)', () => {
           LINE_PREFIX_BYTES: 0,
           SAMPLE_TYPE: 'MSB_INTEGER',
           SAMPLE_BITS: 16,
-          INVALID_CONSTANT: -32768,
+          INVALID_CONSTANT: -32_768,
           SCALING_FACTOR: 10,
           OFFSET: 5
         }
