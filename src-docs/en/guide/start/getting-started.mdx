@@ -3,23 +3,19 @@ title: Getting started
 description: Install pds2img and convert a PDS3 or PDS4 product to PNG in a few lines.
 ---
 
+import { CdnTabs, PackageManagerTabs, Prompt } from '@rspress/core/theme';
+
 # Getting started
 
 ## Installation
 
-```bash
-# pnpm
-pnpm add pds2img
-# npm
-npm install pds2img
-# yarn
-yarn add pds2img
-```
+<PackageManagerTabs command="install -D pds4img" />
 
 Node.js 22 or later is required. In browsers, the ESM build works with any modern bundler. A UMD build is also available as `pds2img/umd` and exposes the global `Pds2Img`:
 
+<CdnTabs package="pds2img@latest" files={['dist/css/index.umd.js']} />
+
 ```html
-<script src="https://cdn.jsdelivr.net/npm/pds2img/dist/index.umd.js"></script>
 <script>
   const { loadPDS3ImageByUrl, toPNG } = window.Pds2Img;
 </script>
