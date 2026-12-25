@@ -54,19 +54,45 @@ url: /pds2img/guide/start/getting-started.md
 
 ## Installation
 
-```bash
-# pnpm
-pnpm add pds2img
-# npm
-npm install pds2img
-# yarn
-yarn add pds2img
+
+```sh [npm]
+npm install -D pds4img
 ```
+
+```sh [yarn]
+yarn add -D pds4img
+```
+
+```sh [pnpm]
+pnpm add -D pds4img
+```
+
+```sh [bun]
+bun add -D pds4img
+```
+
+```sh [deno]
+deno add -D npm:pds4img
+```
+
+```sh [vlt]
+vlt install -D pds4img
+```
+
 
 Node.js 22 or later is required. In browsers, the ESM build works with any modern bundler. A UMD build is also available as `pds2img/umd` and exposes the global `Pds2Img`:
 
+
+```html [jsDelivr]
+<script src="https://cdn.jsdelivr.net/npm/pds2img@latest/dist/css/index.umd.js"></script>
+```
+
+```html [unpkg]
+<script src="https://unpkg.com/pds2img@latest/dist/css/index.umd.js"></script>
+```
+
+
 ```html
-<script src="https://cdn.jsdelivr.net/npm/pds2img/dist/index.umd.js"></script>
 <script>
   const { loadPDS3ImageByUrl, toPNG } = window.Pds2Img;
 </script>

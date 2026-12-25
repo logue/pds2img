@@ -1,0 +1,1 @@
+"use strict";(self.rspackChunkpds2img=self.rspackChunkpds2img||[]).push([[6],{cc(e,s,a){a.N(s);var t=a.r("Xu"),r=a.r("U6"),c=a.r("ak");let l=class extends t.default{static get eventBeforeChangeSelection(){return"cds-table-change-selection-all"}};var d=l=c.A([r.Q("cds-table-header-row")],l);a.d(s,{},{default:d})}}]);
