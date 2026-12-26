@@ -1,5 +1,7 @@
 import { assertPixelDimensions, normalizeToUint16 } from './normalize';
 
+import type { EncodeOptions } from '@/types/EncodeOptions';
+
 /** CRC-32 lookup table computed with the PNG/PKZIP polynomial 0xEDB88320. */
 const CRC_TABLE = (() => {
   const table = new Uint32Array(256);
@@ -105,18 +107,24 @@ function zlibStore(raw: Uint8Array): Uint8Array {
 /**
  * Encodes pixel data as a 16-bit grayscale PNG file.
  *
- * Pixel values are linearly normalized from their finite min/max range to
- * `[0, 65535]`; non-finite values are written as `0`.
+ * Pixel values are normalized to `[0, 65535]` as described by {@link EncodeOptions};
+ * non-finite values are written as `0`.
  *
  * @param pixels - Row-major Float32Array of pixel values (length = width × height)
  * @param width - Image width in pixels
  * @param height - Image height in pixels
+ * @param options - Tone mapping options
  * @returns ArrayBuffer containing a valid PNG file
- * @throws {RangeError} If the dimensions do not match `pixels`.
+ * @throws {RangeError} If the dimensions do not match `pixels` or an option is out of range.
  */
-export function encodeToPNG(pixels: Float32Array, width: number, height: number): ArrayBuffer {
+export function encodeToPNG(
+  pixels: Float32Array,
+  width: number,
+  height: number,
+  options?: EncodeOptions
+): ArrayBuffer {
   assertPixelDimensions(pixels, width, height);
-  const samples = normalizeToUint16(pixels);
+  const samples = normalizeToUint16(pixels, options);
 
   // Each scanline: 1 filter byte (0 = None) + 2 big-endian bytes per pixel.
   const bytesPerRow = 1 + width * 2;

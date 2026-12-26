@@ -84,7 +84,7 @@ The axis order is assumed to be _Last Index Fastest_ (samples within a line are 
 
 `toPNG` and `toTIFF` write **16-bit grayscale** images with no compression:
 
-- the finite min/max of the calibrated pixels is mapped linearly to `0…65535`
+- the 0.1–99.9 percentile range of the finite calibrated pixels is mapped linearly to `0…65535`, and values outside it are clipped; [`EncodeOptions`](/api/encoders#encodeoptions) changes the range and adds gamma
 - `NaN` and `±Infinity` pixels are written as `0`
 - a constant image is written as all zeros
 - PNG is big-endian with stored (uncompressed) DEFLATE blocks; TIFF is little-endian (`II`) with a single strip

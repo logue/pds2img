@@ -42,6 +42,13 @@ const pngBuffer = toPNG(image);
 const tiffBuffer = toTIFF(image);
 ```
 
+By default, the darkest and brightest 0.1% of pixels are clipped so that a few outliers do not darken the image. You can change the range or apply a display gamma:
+
+```ts
+toPNG(image, { gamma: 2.2 }); // brighter midtones
+toPNG(image, { percentile: [0, 100] }); // full min/max range, no clipping
+```
+
 PDS4 (Modern spacecraft image)
 
 ```ts
@@ -159,6 +166,7 @@ Notes:
 - `-d` converts all datasets in a directory: PDS3 (`.IMG + .LBL`) and PDS4 (`.xml`).
 - Detection order for base path input is PDS3 (`.IMG + .LBL`) then PDS4 (`.xml`).
 - In directory mode, `-o` is treated as an output directory.
+- `-p <low,high>` sets the clipping percentiles and `-g <number>` the display gamma.
 - On Windows PowerShell, run `./bin/pds2img.cmd ...`.
 
 ## Setup

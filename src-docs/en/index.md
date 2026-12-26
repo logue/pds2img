@@ -6,7 +6,7 @@ pageType: home
 hero:
   name: pds2img
   text: NASA PDS images to PNG / TIFF
-  tagline: Read PDS3 and PDS4 image products and export lossless 16-bit grayscale images, in the browser or in Node.js.
+  tagline: Read PDS3 and PDS4 image products and export 16-bit grayscale images, in the browser or in Node.js.
   actions:
     - theme: brand
       text: Get started
@@ -22,7 +22,7 @@ features:
     details: Parses detached and attached PDS3 labels (.LBL) and PDS4 XML labels with Array_2D_Image products.
     icon: 🛰️
     link: /guide/usage/formats
-  - title: Lossless 16-bit output
+  - title: 16-bit output
     details: Pixels are calibrated with the label's scaling and offset, then normalized to 16-bit grayscale PNG or TIFF.
     icon: 🖼️
     link: /api/encoders
