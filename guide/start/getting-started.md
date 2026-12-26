@@ -6,27 +6,27 @@
 
 
 ```sh [npm]
-npm install pds2img
+npm install -D pds4img
 ```
 
 ```sh [yarn]
-yarn add pds2img
+yarn add -D pds4img
 ```
 
 ```sh [pnpm]
-pnpm add pds2img
+pnpm add -D pds4img
 ```
 
 ```sh [bun]
-bun add pds2img
+bun add -D pds4img
 ```
 
 ```sh [deno]
-deno add npm:pds2img
+deno add -D npm:pds4img
 ```
 
 ```sh [vlt]
-vlt install pds2img
+vlt install -D pds4img
 ```
 
 
@@ -34,11 +34,11 @@ Node.js 22 or later is required. In browsers, the ESM build works with any moder
 
 
 ```html [jsDelivr]
-<script src="https://cdn.jsdelivr.net/npm/pds2img@latest/dist/index.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pds2img@latest/dist/css/index.umd.js"></script>
 ```
 
 ```html [unpkg]
-<script src="https://unpkg.com/pds2img@latest/dist/index.umd.js"></script>
+<script src="https://unpkg.com/pds2img@latest/dist/css/index.umd.js"></script>
 ```
 
 
