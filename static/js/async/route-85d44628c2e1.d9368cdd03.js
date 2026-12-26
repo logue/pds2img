@@ -26,7 +26,7 @@ VAX floating point (`,(0,r.jsx)(d.code,{children:"VAX_REAL"}),"), multi-band ima
 `,(0,r.jsxs)(d.h2,{id:"output",children:[(0,r.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#output",children:"#"}),"Output"]}),`
 `,(0,r.jsxs)(d.p,{children:[(0,r.jsx)(d.code,{children:"toPNG"})," and ",(0,r.jsx)(d.code,{children:"toTIFF"})," write ",(0,r.jsx)(d.strong,{children:"16-bit grayscale"})," images with no compression:"]}),`
 `,(0,r.jsxs)(d.ul,{children:[`
-`,(0,r.jsxs)(d.li,{children:["the finite min/max of the calibrated pixels is mapped linearly to ",(0,r.jsx)(d.code,{children:"0…65535"})]}),`
+`,(0,r.jsxs)(d.li,{children:["the 0.1–99.9 percentile range of the finite calibrated pixels is mapped linearly to ",(0,r.jsx)(d.code,{children:"0…65535"}),", and values outside it are clipped; ",(0,r.jsx)(d.a,{href:"/api/encoders.html#encodeoptions",children:(0,r.jsx)(d.code,{children:"EncodeOptions"})})," changes the range and adds gamma"]}),`
 `,(0,r.jsxs)(d.li,{children:[(0,r.jsx)(d.code,{children:"NaN"})," and ",(0,r.jsx)(d.code,{children:"±Infinity"})," pixels are written as ",(0,r.jsx)(d.code,{children:"0"})]}),`
 `,(0,r.jsx)(d.li,{children:"a constant image is written as all zeros"}),`
 `,(0,r.jsxs)(d.li,{children:["PNG is big-endian with stored (uncompressed) DEFLATE blocks; TIFF is little-endian (",(0,r.jsx)(d.code,{children:"II"}),") with a single strip"]}),`

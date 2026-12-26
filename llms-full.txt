@@ -24,9 +24,9 @@ See [Supported formats](/pds2img/guide/usage/formats.md) for the complete list o
 1. **Parse the label.** A PDS3 label is parsed into a plain object; a PDS4 label is parsed into an XML `Document`.
 2. **Locate the pixels.** The library reads the image size, sample type, byte order, line prefix bytes and the byte offset of the image inside the data file.
 3. **Calibrate.** Each raw sample is converted to a physical value with `raw × scale + offset`. In PDS3 products, samples equal to `INVALID_CONSTANT` or `MISSING_CONSTANT` become `NaN`.
-4. **Encode.** The finite values are linearly mapped to `0…65535` and written as an uncompressed 16-bit grayscale PNG or TIFF. `NaN` pixels are written as `0`.
+4. **Encode.** The finite values are linearly mapped to `0…65535`, clipping the darkest and brightest 0.1% by default, and written as an uncompressed 16-bit grayscale PNG or TIFF. `NaN` pixels are written as `0`.
 
-The output keeps the full dynamic range of the source data. A display-oriented 8-bit image would lose some of it.
+Clipping keeps a few outliers, such as cosmic ray hits, from darkening the whole image. To keep the full dynamic range of the source data, pass [`percentile: [0, 100]`](/pds2img/api/encoders.md#encodeoptions).
 
 ## Design
 
@@ -389,6 +389,8 @@ npx pds2img --help
 | `-d, --dir <directory>` | Convert all supported products in a directory |
 | `-t, --type <format>` | Output format, `png` (default) or `tiff`. `-type` is accepted for compatibility. |
 | `-o, --output <file>` | Output file. In `--dir` mode, an output directory. |
+| `-p, --percentile <low,high>` | Percentiles mapped to black and white (default `0.1,99.9`). `0,100` disables clipping. |
+| `-g, --gamma <number>` | Display gamma (default `1`). Values above `1` brighten the midtones. |
 | `-v, --version` | Print the version and build date |
 
 Use either `-i` or `-d`, not both.
@@ -404,6 +406,9 @@ pds2img -i ./data/C3592903_RAW.IMG -t tiff -o ./out/voyager.tiff
 
 # PDS4 by label
 pds2img -i ./data/FLG_1739_0821318674_675RAS_N0830000FHAZ00505_0A01I4J01.xml
+
+# Brighten the midtones
+pds2img -i C3592903_RAW --gamma 2.2
 
 # Convert every product in a directory into another directory
 pds2img -d ./data -t png -o ./out
@@ -519,7 +524,7 @@ The axis order is assumed to be _Last Index Fastest_ (samples within a line are 
 
 `toPNG` and `toTIFF` write **16-bit grayscale** images with no compression:
 
-- the finite min/max of the calibrated pixels is mapped linearly to `0…65535`
+- the 0.1–99.9 percentile range of the finite calibrated pixels is mapped linearly to `0…65535`, and values outside it are clipped; [`EncodeOptions`](/pds2img/api/encoders.md#encodeoptions) changes the range and adds gamma
 - `NaN` and `±Infinity` pixels are written as `0`
 - a constant image is written as all zeros
 - PNG is big-endian with stored (uncompressed) DEFLATE blocks; TIFF is little-endian (`II`) with a single strip
@@ -560,6 +565,7 @@ url: /pds2img/api/index.md
 
 ### [Encoders](/pds2img/api/encoders.md)
 
+- [EncodeOptions](/pds2img/api/encoders.md#encodeoptions)
 - [toPNG](/pds2img/api/encoders.md#topng)
 - [toTIFF](/pds2img/api/encoders.md#totiff)
 - [encodeToPNG](/pds2img/api/encoders.md#encodetopng)
@@ -579,6 +585,7 @@ url: /pds2img/api/index.md
 - [PDSValue](/pds2img/api/types.md#pdsvalue)
 - [PDSQuantity](/pds2img/api/types.md#pdsquantity)
 - [PDS4DataType](/pds2img/api/types.md#pds4datatype)
+- [EncodeOptions](/pds2img/api/types.md#encodeoptions)
 - [PDSImage](/pds2img/api/types.md#pdsimage)
 
 
@@ -795,14 +802,35 @@ url: /pds2img/api/encoders.md
 
 # Encoders
 
-All encoders write **16-bit grayscale** files. The finite min/max of the pixels is mapped linearly to `0…65535`. `NaN` and `±Infinity` pixels are written as `0`, and a constant image is written as all zeros.
+All encoders write **16-bit grayscale** files. By default, the 0.1–99.9 percentile range of the finite pixels is mapped linearly to `0…65535`, and values outside it are clipped. `NaN` and `±Infinity` pixels are written as `0`, and a constant image is written as all zeros. Use [`EncodeOptions`](#encodeoptions) to change the mapping.
 
 The encoders are synchronous and return an `ArrayBuffer` containing the whole file.
+
+## EncodeOptions
+
+```ts
+interface EncodeOptions {
+  percentile?: readonly [low: number, high: number];
+  gamma?: number;
+}
+```
+
+| Option | Default | Description |
+| - | - | - |
+| `percentile` | `[0.1, 99.9]` | Percentiles mapped to black and white. Values outside are clipped, so a few outliers do not darken the image |
+| `gamma` | `1` | Display gamma, applied as `value ^ (1 / gamma)`. Values above `1` brighten the midtones |
+
+```ts
+toPNG(image, { gamma: 2.2 }); // brighter midtones
+toPNG(image, { percentile: [0, 100] }); // full min/max range, no clipping
+```
+
+If both percentiles fall on the same value, the full min/max range is used. All encoders throw a `RangeError` unless `0 ≤ low < high ≤ 100` and `gamma` is a positive finite number.
 
 ## toPNG
 
 ```ts
-function toPNG(image: PDSImage): ArrayBuffer;
+function toPNG(image: PDSImage, options?: EncodeOptions): ArrayBuffer;
 ```
 
 Encodes an image as a PNG with stored (uncompressed) DEFLATE blocks. The file is valid but about `width × height × 2` bytes in size. Re-compress it with an image tool if size matters.
@@ -810,7 +838,7 @@ Encodes an image as a PNG with stored (uncompressed) DEFLATE blocks. The file is
 ## toTIFF
 
 ```ts
-function toTIFF(image: PDSImage): ArrayBuffer;
+function toTIFF(image: PDSImage, options?: EncodeOptions): ArrayBuffer;
 ```
 
 Encodes an image as an uncompressed little-endian (`II`) baseline TIFF with a single strip.
@@ -818,7 +846,12 @@ Encodes an image as an uncompressed little-endian (`II`) baseline TIFF with a si
 ## encodeToPNG
 
 ```ts
-function encodeToPNG(pixels: Float32Array, width: number, height: number): ArrayBuffer;
+function encodeToPNG(
+  pixels: Float32Array,
+  width: number,
+  height: number,
+  options?: EncodeOptions
+): ArrayBuffer;
 ```
 
 Low-level form of `toPNG` for pixel data that does not come from a PDS image. For example, you can encode a processed copy:
@@ -833,7 +866,12 @@ const png = encodeToPNG(pixels, image.width, image.height);
 ## encodeToTIFF
 
 ```ts
-function encodeToTIFF(pixels: Float32Array, width: number, height: number): ArrayBuffer;
+function encodeToTIFF(
+  pixels: Float32Array,
+  width: number,
+  height: number,
+  options?: EncodeOptions
+): ArrayBuffer;
 ```
 
 Low-level form of `toTIFF`. **Throws** `RangeError` if `width × height` does not equal `pixels.length`.
@@ -901,6 +939,7 @@ All types are exported from the package root:
 ```ts
 import type {
   BinarySource,
+  EncodeOptions,
   PDS4DataType,
   PDSImage,
   PDSLabel,
@@ -963,6 +1002,10 @@ type PDS4DataType =
 
 The PDS4 `data_type` values that [`PDS4Image`](/pds2img/api/images.md#pds4image) can decode.
 
+## EncodeOptions
+
+See [Encoders](/pds2img/api/encoders.md#encodeoptions).
+
 ## PDSImage
 
 See [Images](/pds2img/api/images.md#pdsimage).
@@ -994,14 +1037,14 @@ url: /pds2img/index.md
 
 NASA PDS images to PNG / TIFF
 
-> Read PDS3 and PDS4 image products and export lossless 16-bit grayscale images, in the browser or in Node.js.
+> Read PDS3 and PDS4 image products and export 16-bit grayscale images, in the browser or in Node.js.
 
 [Get started](/guide/start/introduction) | [Try the playground](/playground)
 
 ## Features
 
 - [🛰️ **PDS3 and PDS4**](/guide/usage/formats): Parses detached and attached PDS3 labels (.LBL) and PDS4 XML labels with Array_2D_Image products.
-- [🖼️ **Lossless 16-bit output**](/api/encoders): Pixels are calibrated with the label's scaling and offset, then normalized to 16-bit grayscale PNG or TIFF.
+- [🖼️ **16-bit output**](/api/encoders): Pixels are calibrated with the label's scaling and offset, then normalized to 16-bit grayscale PNG or TIFF.
 - [🌐 **Browser and Node.js**](/guide/usage/browser): Load from URLs, File objects, ArrayBuffers, Node.js Buffers or a directory picked with the File System Access API.
 - [⌨️ **Command line**](/guide/usage/cli): Convert a single product or a whole directory with the bundled pds2img CLI.
 - [📦 **No native dependencies**](/guide/start/introduction): The PNG and TIFF encoders are written in TypeScript. xmldom is only loaded in environments without DOMParser.

@@ -16,6 +16,8 @@ npx pds2img --help
 | `-d, --dir <directory>` | Convert all supported products in a directory |
 | `-t, --type <format>` | Output format, `png` (default) or `tiff`. `-type` is accepted for compatibility. |
 | `-o, --output <file>` | Output file. In `--dir` mode, an output directory. |
+| `-p, --percentile <low,high>` | Percentiles mapped to black and white (default `0.1,99.9`). `0,100` disables clipping. |
+| `-g, --gamma <number>` | Display gamma (default `1`). Values above `1` brighten the midtones. |
 | `-v, --version` | Print the version and build date |
 
 Use either `-i` or `-d`, not both.
@@ -31,6 +33,9 @@ pds2img -i ./data/C3592903_RAW.IMG -t tiff -o ./out/voyager.tiff
 
 # PDS4 by label
 pds2img -i ./data/FLG_1739_0821318674_675RAS_N0830000FHAZ00505_0A01I4J01.xml
+
+# Brighten the midtones
+pds2img -i C3592903_RAW --gamma 2.2
 
 # Convert every product in a directory into another directory
 pds2img -d ./data -t png -o ./out

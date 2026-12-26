@@ -28,6 +28,7 @@
 
 ### [Encoders](/pds2img/api/encoders.md)
 
+- [EncodeOptions](/pds2img/api/encoders.md#encodeoptions)
 - [toPNG](/pds2img/api/encoders.md#topng)
 - [toTIFF](/pds2img/api/encoders.md#totiff)
 - [encodeToPNG](/pds2img/api/encoders.md#encodetopng)
@@ -47,4 +48,5 @@
 - [PDSValue](/pds2img/api/types.md#pdsvalue)
 - [PDSQuantity](/pds2img/api/types.md#pdsquantity)
 - [PDS4DataType](/pds2img/api/types.md#pds4datatype)
+- [EncodeOptions](/pds2img/api/types.md#encodeoptions)
 - [PDSImage](/pds2img/api/types.md#pdsimage)

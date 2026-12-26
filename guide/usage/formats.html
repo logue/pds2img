@@ -5,12 +5,12 @@
 <title>Supported formats - pds2img</title>
 <script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
 <link href="/pds2img/static/css/styles.6efd58f8cb.css" rel="stylesheet">
-<link rel="preload" href="/pds2img/static/js/async/route-85d44628c2e1.5071a713f5.js" as="script">
+<link rel="preload" href="/pds2img/static/js/async/route-85d44628c2e1.d9368cdd03.js" as="script">
 <script defer src="/pds2img/static/js/styles.679afc144f.js"></script>
 <script defer src="/pds2img/static/js/lib-react.c6fdc4fe79.js"></script>
 <script defer src="/pds2img/static/js/lib-router.19cfedb7f5.js"></script>
 <script defer src="/pds2img/static/js/dv.a29c5e5b35.js"></script>
-<script defer src="/pds2img/static/js/index.825bbfc351.js"></script>
+<script defer src="/pds2img/static/js/index.afb163628a.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.2.1">
 <meta name="author" content="Logue">
@@ -51,7 +51,7 @@ VAX floating point (<code>VAX_REAL</code>), multi-band images (<code>BANDS &gt; 
 <h2 class="rp-toc-include" id="output"><a href="#output" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Output</h2>
 <p><code>toPNG</code> and <code>toTIFF</code> write <strong>16-bit grayscale</strong> images with no compression:</p>
 <cds-unordered-list>
-<cds-list-item>the finite min/max of the calibrated pixels is mapped linearly to <code>0…65535</code></cds-list-item>
+<cds-list-item>the 0.1–99.9 percentile range of the finite calibrated pixels is mapped linearly to <code>0…65535</code>, and values outside it are clipped; <a href="/pds2img/api/encoders#encodeoptions" class="rp-link"><code>EncodeOptions</code></a> changes the range and adds gamma</cds-list-item>
 <cds-list-item><code>NaN</code> and <code>±Infinity</code> pixels are written as <code>0</code></cds-list-item>
 <cds-list-item>a constant image is written as all zeros</cds-list-item>
 <cds-list-item>PNG is big-endian with stored (uncompressed) DEFLATE blocks; TIFF is little-endian (<code>II</code>) with a single strip</cds-list-item>

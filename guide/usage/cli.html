@@ -5,12 +5,12 @@
 <title>Command line - pds2img</title>
 <script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
 <link href="/pds2img/static/css/styles.6efd58f8cb.css" rel="stylesheet">
-<link rel="preload" href="/pds2img/static/js/async/route-bd8300eff485.aad9bd4418.js" as="script">
+<link rel="preload" href="/pds2img/static/js/async/route-bd8300eff485.56b6154520.js" as="script">
 <script defer src="/pds2img/static/js/styles.679afc144f.js"></script>
 <script defer src="/pds2img/static/js/lib-react.c6fdc4fe79.js"></script>
 <script defer src="/pds2img/static/js/lib-router.19cfedb7f5.js"></script>
 <script defer src="/pds2img/static/js/dv.a29c5e5b35.js"></script>
-<script defer src="/pds2img/static/js/index.825bbfc351.js"></script>
+<script defer src="/pds2img/static/js/index.afb163628a.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.2.1">
 <meta name="author" content="Logue">
@@ -27,7 +27,7 @@
 <p>The package includes a <code>pds2img</code> command.</p>
 <cds-code-snippet type="multi" copy-text="npx pds2img --help" maxcollapsednumberofrows="0" data-lang="bash"><span class="line"><span style="color:var(--shiki-token-function)">npx</span><span style="color:var(--shiki-token-string)"> pds2img</span><span style="color:var(--shiki-token-string)"> --help</span></span></cds-code-snippet>
 <h2 class="rp-toc-include" id="options"><a href="#options" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Options</h2>
-<cds-table><cds-table-head><cds-table-header-row><cds-table-header-cell>Option</cds-table-header-cell><cds-table-header-cell>Description</cds-table-header-cell></cds-table-header-row></cds-table-head><cds-table-body><cds-table-row><cds-table-cell><code>-i, --input &lt;pathOrStem&gt;</code></cds-table-cell><cds-table-cell>Input base path (<code>C3592903_RAW</code>), <code>.IMG</code> path, or <code>.xml</code> path</cds-table-cell></cds-table-row><cds-table-row><cds-table-cell><code>-d, --dir &lt;directory&gt;</code></cds-table-cell><cds-table-cell>Convert all supported products in a directory</cds-table-cell></cds-table-row><cds-table-row><cds-table-cell><code>-t, --type &lt;format&gt;</code></cds-table-cell><cds-table-cell>Output format, <code>png</code> (default) or <code>tiff</code>. <code>-type</code> is accepted for compatibility.</cds-table-cell></cds-table-row><cds-table-row><cds-table-cell><code>-o, --output &lt;file&gt;</code></cds-table-cell><cds-table-cell>Output file. In <code>--dir</code> mode, an output directory.</cds-table-cell></cds-table-row><cds-table-row><cds-table-cell><code>-v, --version</code></cds-table-cell><cds-table-cell>Print the version and build date</cds-table-cell></cds-table-row></cds-table-body></cds-table>
+<cds-table><cds-table-head><cds-table-header-row><cds-table-header-cell>Option</cds-table-header-cell><cds-table-header-cell>Description</cds-table-header-cell></cds-table-header-row></cds-table-head><cds-table-body><cds-table-row><cds-table-cell><code>-i, --input &lt;pathOrStem&gt;</code></cds-table-cell><cds-table-cell>Input base path (<code>C3592903_RAW</code>), <code>.IMG</code> path, or <code>.xml</code> path</cds-table-cell></cds-table-row><cds-table-row><cds-table-cell><code>-d, --dir &lt;directory&gt;</code></cds-table-cell><cds-table-cell>Convert all supported products in a directory</cds-table-cell></cds-table-row><cds-table-row><cds-table-cell><code>-t, --type &lt;format&gt;</code></cds-table-cell><cds-table-cell>Output format, <code>png</code> (default) or <code>tiff</code>. <code>-type</code> is accepted for compatibility.</cds-table-cell></cds-table-row><cds-table-row><cds-table-cell><code>-o, --output &lt;file&gt;</code></cds-table-cell><cds-table-cell>Output file. In <code>--dir</code> mode, an output directory.</cds-table-cell></cds-table-row><cds-table-row><cds-table-cell><code>-p, --percentile &lt;low,high&gt;</code></cds-table-cell><cds-table-cell>Percentiles mapped to black and white (default <code>0.1,99.9</code>). <code>0,100</code> disables clipping.</cds-table-cell></cds-table-row><cds-table-row><cds-table-cell><code>-g, --gamma &lt;number&gt;</code></cds-table-cell><cds-table-cell>Display gamma (default <code>1</code>). Values above <code>1</code> brighten the midtones.</cds-table-cell></cds-table-row><cds-table-row><cds-table-cell><code>-v, --version</code></cds-table-cell><cds-table-cell>Print the version and build date</cds-table-cell></cds-table-row></cds-table-body></cds-table>
 <p>Use either <code>-i</code> or <code>-d</code>, not both.</p>
 <h2 class="rp-toc-include" id="examples"><a href="#examples" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Examples</h2>
 <cds-code-snippet type="multi" copy-text="# PDS3 by base name → C3592903_RAW.png
@@ -39,6 +39,9 @@ pds2img -i ./data/C3592903_RAW.IMG -t tiff -o ./out/voyager.tiff
 # PDS4 by label
 pds2img -i ./data/FLG_1739_0821318674_675RAS_N0830000FHAZ00505_0A01I4J01.xml
 
+# Brighten the midtones
+pds2img -i C3592903_RAW --gamma 2.2
+
 # Convert every product in a directory into another directory
 pds2img -d ./data -t png -o ./out" maxcollapsednumberofrows="0" data-lang="bash"><span class="line"><span style="color:var(--shiki-token-comment)"># PDS3 by base name → C3592903_RAW.png</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">pds2img</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> C3592903_RAW</span></span>
@@ -48,6 +51,9 @@ pds2img -d ./data -t png -o ./out" maxcollapsednumberofrows="0" data-lang="bash"
 <span class="line"></span>
 <span class="line"><span style="color:var(--shiki-token-comment)"># PDS4 by label</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">pds2img</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> ./data/FLG_1739_0821318674_675RAS_N0830000FHAZ00505_0A01I4J01.xml</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--shiki-token-comment)"># Brighten the midtones</span></span>
+<span class="line"><span style="color:var(--shiki-token-function)">pds2img</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> C3592903_RAW</span><span style="color:var(--shiki-token-string)"> --gamma</span><span style="color:var(--shiki-token-constant)"> 2.2</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:var(--shiki-token-comment)"># Convert every product in a directory into another directory</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">pds2img</span><span style="color:var(--shiki-token-string)"> -d</span><span style="color:var(--shiki-token-string)"> ./data</span><span style="color:var(--shiki-token-string)"> -t</span><span style="color:var(--shiki-token-string)"> png</span><span style="color:var(--shiki-token-string)"> -o</span><span style="color:var(--shiki-token-string)"> ./out</span></span></cds-code-snippet>
