@@ -1,5 +1,7 @@
 import { assertPixelDimensions, normalizeToUint16 } from './normalize';
 
+import type { EncodeOptions } from '@/types/EncodeOptions';
+
 /** TIFF field type codes. */
 const SHORT = 3;
 const LONG = 4;
@@ -25,19 +27,25 @@ const IFD_ENTRY_SIZE = 12;
 /**
  * Encodes pixel data as an uncompressed 16-bit grayscale TIFF file.
  *
- * Pixel values are linearly normalized from their finite min/max range to
- * `[0, 65535]`; non-finite values are written as `0`.
+ * Pixel values are normalized to `[0, 65535]` as described by {@link EncodeOptions};
+ * non-finite values are written as `0`.
  * The output uses little-endian (Intel) byte order and a single strip.
  *
  * @param pixels - Row-major Float32Array of pixel values (length = width × height)
  * @param width - Image width in pixels
  * @param height - Image height in pixels
+ * @param options - Tone mapping options
  * @returns ArrayBuffer containing a valid TIFF file
- * @throws {RangeError} If the dimensions do not match `pixels`.
+ * @throws {RangeError} If the dimensions do not match `pixels` or an option is out of range.
  */
-export function encodeToTIFF(pixels: Float32Array, width: number, height: number): ArrayBuffer {
+export function encodeToTIFF(
+  pixels: Float32Array,
+  width: number,
+  height: number,
+  options?: EncodeOptions
+): ArrayBuffer {
   assertPixelDimensions(pixels, width, height);
-  const samples = normalizeToUint16(pixels);
+  const samples = normalizeToUint16(pixels, options);
 
   const imageDataSize = samples.length * 2;
   const entries: [tag: number, type: number, value: number][] = [

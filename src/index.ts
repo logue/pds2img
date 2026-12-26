@@ -1,3 +1,4 @@
+import type { EncodeOptions } from '@/types/EncodeOptions';
 import type { PDSImage } from '@/types/PDSImage';
 
 import { encodeToPNG } from '@/encoder/pngEncoder';
@@ -26,6 +27,7 @@ export {
 // Encoders
 
 // Types
+export type { EncodeOptions } from '@/types/EncodeOptions';
 export type { PDSImage } from '@/types/PDSImage';
 export type { BinarySource } from '@/types/BinarySource';
 export type { PDSLabel, PDSQuantity, PDSValue } from '@/pds3/parser/types';
@@ -33,26 +35,28 @@ export type { PDS4DataType } from '@/pds4/parser/dataType';
 
 /**
  * Encodes a parsed PDS image as a **16-bit grayscale PNG** file.
- * Pixel values are linearly normalized from their finite min/max range to
- * `[0, 65535]`; invalid samples (`NaN`) become `0`.
+ * By default the 0.1–99.9 percentile range is mapped linearly to `[0, 65535]`;
+ * invalid samples (`NaN`) become `0`.
  *
  * @param image - Any parsed PDS image ({@link PDS3Image} or {@link PDS4Image}).
+ * @param options - Tone mapping options (outlier clipping and gamma).
  * @returns `ArrayBuffer` containing a valid PNG file.
  */
-export function toPNG(image: PDSImage): ArrayBuffer {
-  return encodeToPNG(image.toFloat32Array(), image.width, image.height);
+export function toPNG(image: PDSImage, options?: EncodeOptions): ArrayBuffer {
+  return encodeToPNG(image.toFloat32Array(), image.width, image.height, options);
 }
 
 /**
  * Encodes a parsed PDS image as an **uncompressed 16-bit grayscale TIFF** file.
- * Pixel values are linearly normalized from their finite min/max range to
- * `[0, 65535]`; invalid samples (`NaN`) become `0`.
+ * By default the 0.1–99.9 percentile range is mapped linearly to `[0, 65535]`;
+ * invalid samples (`NaN`) become `0`.
  *
  * @param image - Any parsed PDS image ({@link PDS3Image} or {@link PDS4Image}).
+ * @param options - Tone mapping options (outlier clipping and gamma).
  * @returns `ArrayBuffer` containing a valid TIFF file.
  */
-export function toTIFF(image: PDSImage): ArrayBuffer {
-  return encodeToTIFF(image.toFloat32Array(), image.width, image.height);
+export function toTIFF(image: PDSImage, options?: EncodeOptions): ArrayBuffer {
+  return encodeToTIFF(image.toFloat32Array(), image.width, image.height, options);
 }
 
 export { encodeToPNG } from '@/encoder/pngEncoder';

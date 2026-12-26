@@ -5,7 +5,7 @@ import { constants as fsConstants } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-import { Command } from 'commander';
+import { Command, InvalidArgumentError } from 'commander';
 
 async function fileExists(filePath) {
   try {
@@ -27,6 +27,22 @@ async function findExistingPath(candidates) {
 
 function swapArgvLegacyType(argv) {
   return argv.map(arg => (arg === '-type' ? '--type' : arg));
+}
+
+function parseNumber(value) {
+  const number = value.trim() === '' ? NaN : Number(value);
+  if (!Number.isFinite(number)) {
+    throw new InvalidArgumentError('Expected a number.');
+  }
+  return number;
+}
+
+function parsePercentile(value) {
+  const values = value.split(',').map(part => parseNumber(part));
+  if (values.length !== 2) {
+    throw new InvalidArgumentError('Expected two numbers such as 0.1,99.9.');
+  }
+  return values;
 }
 
 function getOutputExtension(format) {
@@ -176,6 +192,12 @@ async function main() {
     .option('-d, --dir <directory>', 'convert all supported datasets in a directory')
     .option('-t, --type <format>', 'output image format: png or tiff', 'png')
     .option('-o, --output <file>', 'output file path')
+    .option(
+      '-p, --percentile <low,high>',
+      'percentiles mapped to black and white; 0,100 disables clipping (default: 0.1,99.9)',
+      parsePercentile
+    )
+    .option('-g, --gamma <number>', 'display gamma, e.g. 2.2 (default: 1)', parseNumber)
     .showHelpAfterError();
 
   program.parse(swapArgvLegacyType(process.argv));
@@ -185,6 +207,10 @@ async function main() {
   if (format !== 'png' && format !== 'tiff') {
     throw new Error(`Unsupported type: ${options.type}. Use png or tiff.`);
   }
+
+  const encodeOptions = { percentile: options.percentile, gamma: options.gamma };
+  const encode = image =>
+    format === 'png' ? lib.toPNG(image, encodeOptions) : lib.toTIFF(image, encodeOptions);
 
   const hasInput = typeof options.input === 'string' && options.input.length > 0;
   const hasDir = typeof options.dir === 'string' && options.dir.length > 0;
@@ -227,7 +253,7 @@ async function main() {
           ? await buildPds4Image(job.inputPath, lib)
           : await buildPds3Image(job.inputPath, lib);
 
-      const outputBuffer = format === 'png' ? lib.toPNG(result.image) : lib.toTIFF(result.image);
+      const outputBuffer = encode(result.image);
       const outputName = `${path.parse(result.sourcePath).name}${outputExt}`;
       const outputPath = path.join(outputDirectory, outputName);
 
@@ -259,7 +285,7 @@ async function main() {
   }
 
   const outputPath = normalizeOutputPath(result.sourcePath, format, options.output);
-  const outputBuffer = format === 'png' ? lib.toPNG(result.image) : lib.toTIFF(result.image);
+  const outputBuffer = encode(result.image);
 
   await writeFile(outputPath, Buffer.from(outputBuffer));
   process.stdout.write(`Converted: ${outputPath}\n`);

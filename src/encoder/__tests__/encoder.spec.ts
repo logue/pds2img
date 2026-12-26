@@ -18,6 +18,47 @@ describe('normalizeToUint16', () => {
     expect([...normalizeToUint16(new Float32Array([5, 5]))]).toEqual([0, 0]);
     expect([...normalizeToUint16(new Float32Array([NaN, NaN]))]).toEqual([0, 0]);
   });
+
+  test('clips outliers so that they do not darken the rest of the image', () => {
+    // 0–99 repeated, plus a single cosmic-ray-like spike.
+    const pixels = new Float32Array(10_001).map((_, index) => index % 100);
+    pixels[10_000] = 10_000;
+
+    const samples = normalizeToUint16(pixels);
+    expect(samples[99]).toBe(65_535);
+    expect(samples[10_000]).toBe(65_535);
+
+    const unclipped = normalizeToUint16(pixels, { percentile: [0, 100] });
+    expect(unclipped[99]).toBe(Math.round(0.0099 * 65_535));
+    expect(unclipped[10_000]).toBe(65_535);
+  });
+
+  test('falls back to the min/max range when both percentiles are the same value', () => {
+    const pixels = new Float32Array(10_000);
+    pixels[0] = 1;
+    pixels[1] = 2;
+    expect([...normalizeToUint16(pixels).slice(0, 3)]).toEqual([32_768, 65_535, 0]);
+  });
+
+  test('applies gamma without moving black and white', () => {
+    const samples = normalizeToUint16(new Float32Array([0, 0.25, 1]), { gamma: 2 });
+    expect([...samples]).toEqual([0, 32_768, 65_535]);
+  });
+
+  test('rejects invalid options', () => {
+    const pixels = new Float32Array([0, 1]);
+    for (const percentile of [
+      [-1, 99],
+      [1, 101],
+      [50, 50],
+      [NaN, 99]
+    ] as const) {
+      expect(() => normalizeToUint16(pixels, { percentile })).toThrow(RangeError);
+    }
+    for (const gamma of [0, -1, NaN, Infinity]) {
+      expect(() => normalizeToUint16(pixels, { gamma })).toThrow(RangeError);
+    }
+  });
 });
 
 describe('encodeToPNG', () => {

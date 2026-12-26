@@ -23,9 +23,9 @@ See [Supported formats](/guide/usage/formats) for the complete list of keywords 
 1. **Parse the label.** A PDS3 label is parsed into a plain object; a PDS4 label is parsed into an XML `Document`.
 2. **Locate the pixels.** The library reads the image size, sample type, byte order, line prefix bytes and the byte offset of the image inside the data file.
 3. **Calibrate.** Each raw sample is converted to a physical value with `raw × scale + offset`. In PDS3 products, samples equal to `INVALID_CONSTANT` or `MISSING_CONSTANT` become `NaN`.
-4. **Encode.** The finite values are linearly mapped to `0…65535` and written as an uncompressed 16-bit grayscale PNG or TIFF. `NaN` pixels are written as `0`.
+4. **Encode.** The finite values are linearly mapped to `0…65535`, clipping the darkest and brightest 0.1% by default, and written as an uncompressed 16-bit grayscale PNG or TIFF. `NaN` pixels are written as `0`.
 
-The output keeps the full dynamic range of the source data. A display-oriented 8-bit image would lose some of it.
+Clipping keeps a few outliers, such as cosmic ray hits, from darkening the whole image. To keep the full dynamic range of the source data, pass [`percentile: [0, 100]`](/api/encoders#encodeoptions).
 
 ## Design
 

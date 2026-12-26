@@ -120,6 +120,19 @@ describe('PDS3Image (Voyager 1 / C3592903_RAW)', () => {
     expect(buffer.byteLength).toBeGreaterThan(45);
   });
 
+  test('default output is not darkened by a few saturated pixels', () => {
+    const median = (buffer: ArrayBuffer): number => {
+      const count = image.width * image.height;
+      const view = new DataView(buffer, buffer.byteLength - count * 2);
+      const samples = new Uint16Array(count).map((_, index) => view.getUint16(index * 2, true));
+      return samples.toSorted()[count >> 1];
+    };
+
+    const linear = median(toTIFF(image, { percentile: [0, 100] }));
+    expect(median(toTIFF(image))).toBeGreaterThan(linear * 3);
+    expect(median(toTIFF(image, { gamma: 2.2 }))).toBeGreaterThan(median(toTIFF(image)));
+  });
+
   test('toTIFF returns a buffer with a valid TIFF signature', () => {
     const out = new Uint8Array(toTIFF(image));
     // Little-endian TIFF: 'II' (0x49 0x49) + magic 42

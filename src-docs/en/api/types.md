@@ -10,6 +10,7 @@ All types are exported from the package root:
 ```ts
 import type {
   BinarySource,
+  EncodeOptions,
   PDS4DataType,
   PDSImage,
   PDSLabel,
@@ -71,6 +72,10 @@ type PDS4DataType =
 ```
 
 The PDS4 `data_type` values that [`PDS4Image`](./images#pds4image) can decode.
+
+## EncodeOptions
+
+See [Encoders](./encoders#encodeoptions).
 
 ## PDSImage
 
