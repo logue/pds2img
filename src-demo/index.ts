@@ -3,6 +3,7 @@ import '@carbon/web-components/es/components/file-uploader/index.js';
 import '@carbon/web-components/es/components/inline-loading/index.js';
 import '@carbon/web-components/es/components/link/index.js';
 import '@carbon/web-components/es/components/notification/index.js';
+import '@carbon/web-components/es/components/slider/index.js';
 import '@carbon/web-components/es/components/tabs/index.js';
 import '@carbon/web-components/es/components/tile/index.js';
 
@@ -23,6 +24,9 @@ import './style.scss';
 type Format = 'pds3' | 'pds4';
 /** The two file slots of each tab. */
 type Role = 'label' | 'data';
+
+/** Delay before the preview is re-encoded while the gamma slider is moving. */
+const PREVIEW_DELAY_MS = 100;
 
 /** Loads an image from the label and data files of each format. */
 const LOADERS: Record<Format, (label: File, data: File) => Promise<PDSImage>> = {
@@ -77,6 +81,9 @@ class ConverterPanel {
   private readonly files: Map<Role, File> = new Map();
   private readonly result: HTMLElement;
   private previewUrl: string | undefined;
+  private previewTimer: ReturnType<typeof setTimeout> | undefined;
+  /** Kept across conversions so that several images can be compared with the same setting. */
+  private gamma = 1;
   /** Incremented per conversion so results of superseded runs are discarded. */
   private generation = 0;
 
@@ -122,11 +129,26 @@ class ConverterPanel {
 
   /** Replaces the contents of the result area. */
   private render(...nodes: Node[]): void {
+    clearTimeout(this.previewTimer);
     if (this.previewUrl !== undefined) {
       URL.revokeObjectURL(this.previewUrl);
       this.previewUrl = undefined;
     }
     this.result.replaceChildren(...nodes);
+  }
+
+  /** Encodes `image` with the current gamma. */
+  private encodePNG(image: PDSImage): Blob {
+    return new Blob([toPNG(image, { gamma: this.gamma })], { type: 'image/png' });
+  }
+
+  /** Shows `png` in `img` and releases the previous preview. */
+  private setPreview(img: HTMLImageElement, png: Blob): void {
+    if (this.previewUrl !== undefined) {
+      URL.revokeObjectURL(this.previewUrl);
+    }
+    this.previewUrl = URL.createObjectURL(png);
+    img.src = this.previewUrl;
   }
 
   private async convert(): Promise<void> {
@@ -147,7 +169,7 @@ class ConverterPanel {
 
     try {
       const image = await LOADERS[this.format](label, data);
-      const png = toPNG(image);
+      const png = this.encodePNG(image);
       if (generation === this.generation) {
         this.showImage(image, png, stem(label.name));
       }
@@ -158,10 +180,9 @@ class ConverterPanel {
     }
   }
 
-  private showImage(image: PDSImage, png: ArrayBuffer, baseName: string): void {
+  private showImage(image: PDSImage, png: Blob, baseName: string): void {
     const template = query(document, '#result-template', HTMLTemplateElement);
     const fragment = template.content.cloneNode(true) as DocumentFragment;
-    const pngBlob = new Blob([png], { type: 'image/png' });
 
     const img = query(fragment, '.demo__image', HTMLImageElement);
     img.alt = `${baseName} converted from ${this.format.toUpperCase()}`;
@@ -171,17 +192,31 @@ class ConverterPanel {
     query(fragment, '[data-field="caption"]', HTMLElement).textContent =
       `${baseName} — ${String(image.width)} × ${String(image.height)} px, 16-bit grayscale`;
 
+    const slider = query(fragment, '[data-field="gamma"]', HTMLElement);
+    slider.setAttribute('value', String(this.gamma));
+    slider.addEventListener('cds-slider-changed', event => {
+      const gamma = Number((event as CustomEvent<{ value: number | string }>).detail.value);
+      // The value is an empty string while the number field is cleared.
+      if (!(gamma > 0) || gamma === this.gamma) return;
+
+      this.gamma = gamma;
+      clearTimeout(this.previewTimer);
+      this.previewTimer = setTimeout(() => {
+        this.setPreview(img, this.encodePNG(image));
+      }, PREVIEW_DELAY_MS);
+    });
+
+    // Files are encoded on demand so that they always match the current gamma.
     query(fragment, '[data-field="png"]', HTMLElement).addEventListener('click', () => {
-      download(pngBlob, `${baseName}.png`);
+      download(this.encodePNG(image), `${baseName}.png`);
     });
     query(fragment, '[data-field="tiff"]', HTMLElement).addEventListener('click', () => {
-      // TIFF is only encoded on demand.
-      download(new Blob([toTIFF(image)], { type: 'image/tiff' }), `${baseName}.tiff`);
+      const tiff = toTIFF(image, { gamma: this.gamma });
+      download(new Blob([tiff], { type: 'image/tiff' }), `${baseName}.tiff`);
     });
 
     this.render(fragment);
-    this.previewUrl = URL.createObjectURL(pngBlob);
-    img.src = this.previewUrl;
+    this.setPreview(img, png);
   }
 
   private showError(error: unknown): void {

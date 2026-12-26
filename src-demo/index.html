@@ -113,6 +113,15 @@
           <img class="demo__image" alt="" />
           <figcaption class="cds--type-label-01" data-field="caption"></figcaption>
         </figure>
+        <div class="demo__tone">
+          <!-- cds-slider's arrow keys get stuck on rounding errors with a step of 0.1. -->
+          <cds-slider label-text="Gamma" min="0.5" max="3" step="0.25" value="1" data-field="gamma">
+            <cds-slider-input aria-label="Gamma" type="number"></cds-slider-input>
+          </cds-slider>
+          <p class="demo__hint cds--type-helper-text-01">
+            1 is linear. Higher values brighten the midtones. Downloads use the same setting.
+          </p>
+        </div>
         <div class="demo__actions">
           <cds-button kind="primary" size="md" data-field="png">Download PNG</cds-button>
           <cds-button kind="secondary" size="md" data-field="tiff">Download TIFF</cds-button>

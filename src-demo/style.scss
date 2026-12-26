@@ -97,6 +97,31 @@ body {
   color: theme.$text-secondary;
 }
 
+.demo__tone {
+  margin-block-start: spacing.$spacing-06;
+
+  // The slider track has a fixed minimum width, so on narrow screens
+  // the number field moves next to the label instead of overflowing.
+  @media (max-width: 30rem) {
+    cds-slider {
+      display: block;
+      padding-block-start: spacing.$spacing-05;
+    }
+
+    cds-slider-input {
+      // Positioned relative to the track row inside the slider's shadow root.
+      position: absolute;
+      inset-block-end: 100%;
+      inset-inline-end: 0;
+    }
+  }
+}
+
+.demo__hint {
+  margin-block-start: spacing.$spacing-03;
+  color: theme.$text-helper;
+}
+
 .demo__actions {
   display: flex;
   flex-wrap: wrap;
