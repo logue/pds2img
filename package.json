@@ -1,6 +1,6 @@
 {
   "name": "pds2img",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "NASA Planetary Data System (PDS) to Image conversion library.",
   "homepage": "https://github.com/logue/pds2img",
   "bugs": {
