@@ -384,7 +384,9 @@ define.lint(
         // File names should, in principle, be in PascalCase, with some exceptions.
         'unicorn/filename-case': 'off',
         // Prettier lowercases hex literals, which conflicts with this rule.
-        'unicorn/number-literal-case': 'off'
+        'unicorn/number-literal-case': 'off',
+        // xmldom has no querySelector, and happy-dom rejects tag names containing underscores.
+        'unicorn/prefer-query-selector': 'off'
       },
       settings: {
         'import/resolver': {

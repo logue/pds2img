@@ -46,7 +46,7 @@ export class PDS4Image extends PDSImageBase {
   constructor(xml: Document, buffer: ArrayBuffer) {
     super();
 
-    const array = xml.querySelector('Array_2D_Image');
+    const array = xml.getElementsByTagName('Array_2D_Image').item(0);
     if (!array) {
       throw new Error('Array_2D_Image not found in label');
     }
@@ -54,7 +54,7 @@ export class PDS4Image extends PDSImageBase {
     // Width is the Sample axis and height the Line axis.
     let width: number | undefined;
     let height: number | undefined;
-    const axes = Array.from(array.querySelectorAll('Axis_Array'));
+    const axes = Array.from(array.getElementsByTagName('Axis_Array'));
     for (const axis of axes) {
       const name = getChildText(axis, 'axis_name');
       const elements = readNumber(axis, 'elements', NaN);
@@ -64,7 +64,7 @@ export class PDS4Image extends PDSImageBase {
     this.width = assertDimension('width (Sample axis)', width ?? NaN);
     this.height = assertDimension('height (Line axis)', height ?? NaN);
 
-    const elementArray = array.querySelector('Element_Array') ?? undefined;
+    const elementArray = array.getElementsByTagName('Element_Array').item(0) ?? undefined;
     this.dataType = toPDS4DataType(getChildText(elementArray, 'data_type') ?? '');
     this.sampleBytes = bytesPerSample[this.dataType];
     this.scaling = readNumber(elementArray, 'scaling_factor', 1);

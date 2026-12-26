@@ -39,7 +39,7 @@ export function getChildText(
  * @returns The referenced file name, or `undefined` if the label has none.
  */
 export function getPDS4DataFileName(xml: Document): string | undefined {
-  const fileArea = xml.querySelector('File_Area_Observational') ?? undefined;
+  const fileArea = xml.getElementsByTagName('File_Area_Observational').item(0) ?? undefined;
   const file = fileArea?.getElementsByTagName('File').item(0) ?? undefined;
 
   return getChildText(file, 'file_name') ?? getChildText(xml, 'file_name');
