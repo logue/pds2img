@@ -19,6 +19,7 @@ const urlOf = (input: RequestInfo | URL): string =>
 
 afterEach(() => {
   rs.restoreAllMocks();
+  rs.unstubAllGlobals();
 });
 
 describe('PDS3 loaders', () => {
@@ -78,6 +79,18 @@ describe('PDS3 loaders', () => {
 
 describe('PDS4 loaders', () => {
   test('loadPDS4Image accepts XML text and a Buffer', async () => {
+    const image = await loadPDS4Image(
+      read(`${PDS4_STEM}.xml`).toString('utf8'),
+      read(`${PDS4_STEM}.IMG`)
+    );
+    expect([image.width, image.height]).toEqual([2176, 584]);
+    expect(image.dataType).toBe('SignedMSB2');
+  });
+
+  test('loadPDS4Image falls back to xmldom when DOMParser is unavailable', async () => {
+    // Node.js has no global DOMParser, and xmldom documents have no querySelector.
+    rs.stubGlobal('DOMParser', undefined);
+
     const image = await loadPDS4Image(
       read(`${PDS4_STEM}.xml`).toString('utf8'),
       read(`${PDS4_STEM}.IMG`)
