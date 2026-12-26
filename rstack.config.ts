@@ -139,6 +139,8 @@ define.lib({
       // above, which is the default package export and the primary distribution target.
       format: 'umd',
       output: {
+        // The shared `node` target would make the wrapper read `global`, which browsers lack.
+        target: 'web',
         cleanDistPath: false,
         filename: {
           js: 'index.umd.js'
